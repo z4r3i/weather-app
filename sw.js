@@ -3,7 +3,7 @@ const VERSION = "aw-v5";
 const SHELL = [
   "./",
   "assets/icon.svg",
-  "manifest.webmanifest",
+  "manifest.php",
 ];
 
 /* پیام آفلاین سه‌زبانه؛ زبان از پارامتر ?lang= درخواست خوانده می‌شود (پیش‌فرض فارسی). */

@@ -139,7 +139,7 @@ $clientI18n = [
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#eef3f9" media="(prefers-color-scheme: light)">
-    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="manifest" href="manifest.php?lang=<?= T\esc($lang) ?>">
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/icon.svg">
     <meta name="apple-mobile-web-app-capable" content="yes">
