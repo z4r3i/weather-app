@@ -1,0 +1,1258 @@
+/*
+ * آب‌وهوا — تم «شب لاجوردی»
+ * الهام از کاشی ایرانی: لاجورد، فیروزه و زعفران؛ تایپ‌فیس نستعلیق برای عنوان.
+ */
+
+:root {
+  --bg: #070d1f;
+  --bg-2: #0b1430;
+  --panel: rgba(13, 24, 54, 0.72);
+  --panel-2: rgba(22, 34, 70, 0.55);
+  --text: #eaf0fb;
+  --muted: #8fa3c8;
+  --line: rgba(140, 170, 230, 0.14);
+  --accent: #38d6c0;      /* فیروزه */
+  --accent-2: #6ea8ff;    /* لاجورد روشن */
+  --warm: #f2b544;        /* زعفران */
+  --ok: #4ade80;
+  --err: #f87171;
+  --radius: 22px;
+  --radius-sm: 12px;
+  --shadow: 0 22px 44px -26px rgba(2, 6, 20, 0.85);
+  --hairline: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --grad: linear-gradient(120deg, var(--accent), var(--accent-2));
+  --sky-alpha: 1;
+}
+
+:root[data-theme="light"] {
+  --bg: #f2ecdd;
+  --bg-2: #faf6ea;
+  --panel: rgba(255, 253, 246, 0.9);
+  --panel-2: rgba(244, 237, 220, 0.75);
+  --text: #232838;
+  --muted: #6b7183;
+  --line: rgba(96, 82, 48, 0.18);
+  --accent: #0e8a7d;
+  --accent-2: #3563b8;
+  --warm: #b4770f;
+  --shadow: 0 18px 38px -26px rgba(90, 70, 30, 0.4);
+  --hairline: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --sky-alpha: 0.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+  line-height: 1.7;
+  background:
+    radial-gradient(1000px 480px at 88% -8%, rgba(56, 214, 192, 0.13), transparent 62%),
+    radial-gradient(820px 420px at 8% -6%, rgba(110, 168, 255, 0.12), transparent 60%),
+    radial-gradient(700px 500px at 50% 115%, rgba(242, 181, 68, 0.07), transparent 65%),
+    linear-gradient(175deg, var(--bg), var(--bg-2) 45%, var(--bg));
+  -webkit-font-smoothing: antialiased;
+}
+
+/* بافت دانه‌ای ملایم روی کل صفحه */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: rgba(56, 214, 192, 0.3);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  border-radius: 99px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  filter: brightness(1.2);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip: rect(0 0 0 0);
+  overflow: hidden;
+}
+
+.site-header,
+.content,
+.site-footer {
+  max-width: 1040px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+/* ---------- سربرگ ---------- */
+
+.site-header {
+  padding-block: 34px 14px;
+}
+
+.site-title {
+  margin: 0;
+  font-family: "Gulzar", "Vazirmatn", serif;
+  font-size: clamp(2.2rem, 6vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.9;
+  background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--warm), var(--accent));
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rise 0.7s ease backwards, hue-slide 12s linear infinite;
+}
+
+@keyframes hue-slide {
+  from { background-position: 0% 50%; }
+  to { background-position: 260% 50%; }
+}
+
+/* نوار کاشی خاتم زیر سربرگ */
+.site-header::after {
+  content: "";
+  display: block;
+  height: 12px;
+  margin-block-start: 20px;
+  background: repeating-conic-gradient(
+    from 45deg,
+    rgba(56, 214, 192, 0.4) 0% 25%,
+    rgba(110, 168, 255, 0.25) 0% 50%
+  ) 0 0 / 16px 16px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  opacity: 0.55;
+}
+
+.site-tagline {
+  margin: -6px 0 22px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  letter-spacing: 0.02em;
+  animation: rise 0.7s ease 0.08s backwards;
+}
+
+/* ---------- جست‌وجو ---------- */
+
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  position: relative;
+  animation: rise 0.7s ease 0.12s backwards;
+}
+
+.search input[type="text"] {
+  flex: 1 1 240px;
+  min-width: 0;
+  padding: 13px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  box-shadow: var(--hairline), inset 0 2px 6px rgba(0, 0, 0, 0.18);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search input[type="text"]::placeholder {
+  color: var(--muted);
+}
+
+.search input[type="text"]:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(56, 214, 192, 0.22);
+}
+
+button,
+.chip {
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--hairline);
+  transition: transform 0.16s ease, filter 0.16s ease, border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+
+button:hover,
+.chip:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+button:active,
+.chip:active {
+  transform: translateY(0);
+}
+
+button[type="submit"] {
+  cursor: pointer;
+  background: var(--grad);
+  color: #04222a;
+  border-color: transparent;
+  box-shadow: 0 10px 24px -12px rgba(56, 214, 192, 0.6);
+}
+
+:root[data-theme="light"] button[type="submit"] {
+  color: #f6fbfa;
+}
+
+.btn--ghost {
+  cursor: pointer;
+  background: transparent;
+}
+
+.btn--ghost[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.chip--active {
+  border-color: var(--accent);
+  background: rgba(56, 214, 192, 0.14);
+  color: var(--accent);
+}
+
+.chip--sm {
+  padding: 7px 14px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+#share-btn.is-copied {
+  color: var(--ok);
+  border-color: var(--ok);
+}
+
+/* ---------- پیشنهاد شهرها ---------- */
+
+.suggest {
+  position: absolute;
+  inset-block-start: calc(100% + 8px);
+  inset-inline: 0;
+  margin: 0;
+  padding: 5px;
+  list-style: none;
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  z-index: 5;
+}
+
+.suggest:empty {
+  display: none;
+}
+
+.suggest li {
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.suggest li:hover,
+.suggest li.is-active {
+  background: rgba(56, 214, 192, 0.12);
+}
+
+.suggest .hint {
+  color: var(--muted);
+  cursor: default;
+}
+
+/* ---------- نوار کنترل ---------- */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  animation: rise 0.7s ease 0.16s backwards;
+}
+
+.controls__actions {
+  display: flex;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+
+.seg {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel-2);
+  box-shadow: var(--hairline);
+  overflow: hidden;
+}
+
+.seg__btn {
+  padding: 7px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  text-align: center;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.seg__btn + .seg__btn {
+  border-inline-start: 1px solid var(--line);
+}
+
+.seg__btn:hover {
+  color: var(--text);
+  background: rgba(110, 168, 255, 0.08);
+}
+
+.seg__btn--active {
+  background: var(--grad);
+  color: #04222a;
+}
+
+:root[data-theme="light"] .seg__btn--active {
+  color: #f2fbf9;
+}
+
+.seg--days .seg__btn {
+  padding: 7px 11px;
+  min-width: 32px;
+}
+
+/* ---------- تراشه شهرها ---------- */
+
+.quick {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.quick--scroll {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  animation: rise 0.7s ease 0.2s backwards;
+}
+
+.quick--scroll .chip {
+  flex: 0 0 auto;
+}
+
+.quick .chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---------- محتوا ---------- */
+
+.content {
+  display: grid;
+  gap: 20px;
+  padding-block: 22px 34px;
+}
+
+/* ظهور پلکانی بخش‌ها */
+.content > * {
+  animation: rise 0.65s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+}
+
+.content > *:nth-child(1) { animation-delay: 0.05s; }
+.content > *:nth-child(2) { animation-delay: 0.12s; }
+.content > *:nth-child(3) { animation-delay: 0.19s; }
+.content > *:nth-child(4) { animation-delay: 0.26s; }
+.content > *:nth-child(5) { animation-delay: 0.33s; }
+.content > *:nth-child(6) { animation-delay: 0.4s; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.top-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.content > *,
+.top-grid > * {
+  min-width: 0;
+}
+
+.card,
+.current,
+.details,
+.hourly,
+.daily,
+.sunarc,
+.aqi,
+.curve {
+  position: relative;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow), var(--hairline);
+}
+
+.notice {
+  margin: 0;
+  padding: 13px 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--err);
+  background: rgba(248, 113, 113, 0.1);
+}
+
+.notice--ok {
+  border-color: var(--ok);
+  background: rgba(74, 222, 128, 0.1);
+}
+
+.notice--error {
+  border-color: var(--err);
+  background: rgba(248, 113, 113, 0.1);
+}
+
+.empty {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ---------- عناوین بخش‌ها ---------- */
+
+section h2 {
+  margin: 0 0 14px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+section h2::before {
+  content: "◆";
+  font-size: 0.55rem;
+  color: var(--accent);
+}
+
+section h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--line), transparent);
+}
+
+/* ---------- کارت وضعیت کنونی ---------- */
+
+.current {
+  overflow: hidden;
+  border: 1px solid transparent;
+  background:
+    radial-gradient(460px 220px at 88% 0%, rgba(56, 214, 192, 0.14), transparent 70%) padding-box,
+    radial-gradient(380px 200px at 8% 100%, rgba(110, 168, 255, 0.1), transparent 65%) padding-box,
+    linear-gradient(var(--panel), var(--panel)) padding-box,
+    linear-gradient(120deg, rgba(56, 214, 192, 0.6), rgba(110, 168, 255, 0.6), rgba(242, 181, 68, 0.55), rgba(56, 214, 192, 0.6)) border-box;
+  background-size: auto, auto, auto, 280% 100%;
+  animation: border-flow 9s linear infinite;
+}
+
+@keyframes border-flow {
+  from { background-position: 0 0, 0 0, 0 0, 0% 50%; }
+  to { background-position: 0 0, 0 0, 0 0, 280% 50%; }
+}
+
+.current__watermark {
+  position: absolute;
+  inset-inline-end: -8px;
+  inset-block-end: -26px;
+  font-size: 8.5rem;
+  line-height: 1;
+  opacity: 0.07;
+  transform: rotate(-8deg);
+  pointer-events: none;
+  user-select: none;
+}
+
+.current::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: -34px;
+  inset-block-start: -34px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.current__place {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.current__region {
+  margin: 2px 0 16px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.current__main {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.current__icon {
+  font-size: 3.6rem;
+  line-height: 1;
+  filter: drop-shadow(0 10px 22px rgba(56, 214, 192, 0.3));
+}
+
+.current__temp {
+  font-size: clamp(2.8rem, 9vw, 4.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.current__label {
+  color: var(--muted);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.current__updated,
+.meta {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.meta {
+  text-align: center;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- جزئیات ---------- */
+
+.details__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.details__item {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  background: var(--panel-2);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.details__item:hover {
+  border-color: rgba(56, 214, 192, 0.4);
+  transform: translateY(-2px);
+}
+
+.details__item dt {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.details__item dd {
+  margin: 3px 0 0;
+  font-weight: 700;
+  font-size: 1.04rem;
+}
+
+/* ---------- ساعتی ---------- */
+
+.hourly__list {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 2px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  perspective: 700px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.hourly__item {
+  position: relative;
+  flex: 0 0 clamp(96px, 24vw, 118px);
+  scroll-snap-align: start;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-top: 2px solid rgba(56, 214, 192, 0.4);
+  border-radius: var(--radius-sm);
+  padding: 13px 8px;
+  background: var(--panel-2);
+  text-align: center;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.25s ease;
+  transform-style: preserve-3d;
+}
+
+.hourly__item:hover {
+  border-color: rgba(56, 214, 192, 0.5);
+  background: rgba(56, 214, 192, 0.07);
+  transform: translateY(-3px) rotateX(5deg);
+}
+
+/* کارت «الان» */
+.hourly__item:first-child {
+  border-top-color: var(--warm);
+  background: rgba(242, 181, 68, 0.08);
+}
+
+.hourly__item:first-child::after {
+  content: "الان";
+  position: absolute;
+  inset-block-start: -10px;
+  inset-inline-start: 8px;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: var(--warm);
+  color: #241700;
+  font-size: 0.64rem;
+  font-weight: 700;
+}
+
+.hourly__time {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.hourly__icon {
+  font-size: 1.55rem;
+  line-height: 1.2;
+}
+
+.hourly__temp {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.hourly__bar {
+  display: block;
+  width: var(--bar, 30%);
+  min-width: 18px;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--grad);
+  opacity: 0.85;
+}
+
+.hourly__rain {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+/* ---------- جدول روزانه ---------- */
+
+.table-scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.daily__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.daily__table th,
+.daily__table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  white-space: nowrap;
+}
+
+.daily__table tbody tr {
+  transition: background 0.16s ease;
+}
+
+.daily__table tbody tr:hover {
+  background: rgba(110, 168, 255, 0.07);
+}
+
+.daily__table tbody tr:last-child th,
+.daily__table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.daily__table thead th {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid rgba(140, 170, 230, 0.26);
+}
+
+.daily__table tbody th {
+  font-weight: 600;
+}
+
+.is-min {
+  color: var(--accent-2);
+}
+
+.is-max {
+  color: var(--warm);
+}
+
+.range {
+  display: block;
+  position: relative;
+  width: 110px;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(140, 170, 230, 0.14);
+}
+
+.range__fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--start, 0%);
+  width: var(--width, 100%);
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent), var(--warm));
+}
+
+/* ---------- نمودار منحنی ---------- */
+
+.curve__scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.curve svg {
+  width: 100%;
+  min-width: 560px;
+  height: auto;
+}
+
+.curve__grid { stroke: var(--line); stroke-width: 1; }
+.curve__area { fill: url(#area-grad); }
+.curve__line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  filter: drop-shadow(0 4px 10px rgba(56, 214, 192, 0.35));
+}
+.curve__dot {
+  fill: var(--bg);
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  cursor: pointer;
+  transition: r 0.15s ease;
+}
+.curve__dot:hover { r: 7; }
+.curve__dot--now {
+  fill: var(--warm);
+  stroke: var(--warm);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dot-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes dot-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.55); opacity: 0.65; }
+}
+.curve__label {
+  fill: var(--muted);
+  font-size: 12px;
+  font-family: inherit;
+}
+.curve__label--time { text-anchor: middle; }
+.curve__peak {
+  fill: var(--text);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.metricbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.metricbar .chip {
+  padding: 6px 14px;
+  font-size: 0.84rem;
+}
+
+/* ---------- کیفیت هوا ---------- */
+
+.aqi__main {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.aqi__num {
+  font-size: 2.9rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.aqi__level { font-weight: 600; }
+
+.aqi__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 8px;
+  margin: 16px 0 0;
+}
+
+.aqi__grid div {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 7px 11px;
+  background: var(--panel-2);
+}
+
+.aqi__grid dt { color: var(--muted); font-size: 0.75rem; }
+.aqi__grid dd { margin: 2px 0 0; font-weight: 700; font-size: 0.92rem; }
+
+.aqi--good .aqi__num, .aqi--good .aqi__level { color: #34d399; }
+.aqi--moderate .aqi__num, .aqi--moderate .aqi__level { color: var(--warm); }
+.aqi--sensitive .aqi__num, .aqi--sensitive .aqi__level { color: #fdba74; }
+.aqi--unhealthy .aqi__num, .aqi--unhealthy .aqi__level { color: #fca5a5; }
+.aqi--very-unhealthy .aqi__num, .aqi--very-unhealthy .aqi__level { color: #c4b5fd; }
+.aqi--hazardous .aqi__num, .aqi--hazardous .aqi__level { color: #f9a8d4; }
+
+.aqi--good { border-color: rgba(52, 211, 153, 0.4); }
+.aqi--moderate { border-color: rgba(242, 181, 68, 0.4); }
+.aqi--sensitive { border-color: rgba(253, 186, 116, 0.4); }
+.aqi--unhealthy { border-color: rgba(252, 165, 165, 0.4); }
+.aqi--very-unhealthy { border-color: rgba(196, 181, 253, 0.4); }
+.aqi--hazardous { border-color: rgba(249, 168, 212, 0.4); }
+
+/* ---------- کمان خورشید/ماه ---------- */
+
+.sunarc__wrap {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+
+.sunarc svg {
+  width: min(100%, 460px);
+  height: auto;
+}
+
+.sunarc__horizon { stroke: var(--line); stroke-width: 1.5; }
+.sunarc__track {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 3;
+  stroke-dasharray: 2.5 2.5;
+}
+.sunarc__done {
+  fill: none;
+  stroke: var(--warm);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.sunarc__sun {
+  fill: var(--warm);
+  filter: drop-shadow(0 0 10px rgba(242, 181, 68, 0.85));
+}
+.sunarc__moon { fill: #cbd5e1; }
+.sunarc__mark { fill: var(--muted); }
+.sunarc__legend { margin: 0; color: var(--muted); font-size: 0.86rem; }
+.sunarc__status { color: var(--text); font-weight: 600; }
+
+.sunarc--moon .sunarc__done { stroke: #a5b4c9; }
+.sunarc--moon .sunarc__moon {
+  fill: #e2e8f0;
+  filter: drop-shadow(0 0 8px rgba(203, 213, 225, 0.9));
+}
+:root[data-theme="light"] .sunarc--moon .sunarc__done { stroke: #64748b; }
+:root[data-theme="light"] .sunarc--moon .sunarc__moon { fill: #94a3b8; }
+
+/* ---------- آسمان پویا ---------- */
+
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: var(--sky-alpha);
+}
+
+.sky::before,
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: -20% -10%;
+}
+
+.sky--rain::before,
+.sky--thunder::before {
+  background: repeating-linear-gradient(
+    100deg,
+    transparent 0 7px,
+    rgba(126, 205, 235, 0.15) 7px 8px,
+    transparent 8px 16px
+  );
+  animation: rain-fall 0.9s linear infinite;
+}
+
+.sky--rain::after,
+.sky--thunder::after {
+  background: repeating-linear-gradient(
+    96deg,
+    transparent 0 13px,
+    rgba(110, 190, 230, 0.1) 13px 14px,
+    transparent 14px 30px
+  );
+  animation: rain-fall 1.4s linear infinite;
+}
+
+@keyframes rain-fall {
+  from { background-position: 0 -240px; }
+  to { background-position: 0 240px; }
+}
+
+.sky--thunder::after {
+  animation: rain-fall 1.4s linear infinite, storm-flash 7s ease-in-out infinite;
+}
+
+@keyframes storm-flash {
+  0%, 91%, 94%, 100% { opacity: 0; }
+  92% { opacity: 1; background: rgba(220, 235, 255, 0.28); }
+  93% { opacity: 0.4; }
+}
+
+.sky--cloud::before {
+  background:
+    radial-gradient(420px 140px at 20% 18%, rgba(170, 215, 235, 0.14), transparent 70%),
+    radial-gradient(520px 170px at 70% 30%, rgba(150, 190, 230, 0.12), transparent 70%);
+  animation: cloud-drift 70s linear infinite alternate;
+}
+
+.sky--cloud::after {
+  background:
+    radial-gradient(380px 120px at 55% 12%, rgba(180, 220, 240, 0.1), transparent 70%),
+    radial-gradient(460px 150px at 15% 35%, rgba(160, 200, 235, 0.09), transparent 70%);
+  animation: cloud-drift 95s linear infinite alternate-reverse;
+}
+
+@keyframes cloud-drift {
+  from { transform: translateX(-6%); }
+  to { transform: translateX(6%); }
+}
+
+.sky--clear-day::before {
+  background: radial-gradient(
+    560px 340px at 88% -6%,
+    rgba(242, 181, 68, 0.2),
+    rgba(242, 181, 68, 0.06) 45%,
+    transparent 70%
+  );
+  animation: sun-pulse 6s ease-in-out infinite;
+}
+
+@keyframes sun-pulse {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
+}
+
+.sky--clear-night::before {
+  background: radial-gradient(
+    420px 280px at 85% -4%,
+    rgba(200, 225, 255, 0.14),
+    transparent 65%
+  );
+}
+
+.sky--clear-night::after {
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 18%, rgba(230, 240, 255, 0.9), transparent 100%),
+    radial-gradient(1.4px 1.4px at 28% 8%, rgba(230, 240, 255, 0.7), transparent 100%),
+    radial-gradient(1.8px 1.8px at 44% 22%, rgba(230, 240, 255, 0.8), transparent 100%),
+    radial-gradient(1.2px 1.2px at 63% 12%, rgba(230, 240, 255, 0.65), transparent 100%),
+    radial-gradient(1.6px 1.6px at 74% 27%, rgba(230, 240, 255, 0.8), transparent 100%),
+    radial-gradient(1.3px 1.3px at 91% 15%, rgba(230, 240, 255, 0.7), transparent 100%),
+    radial-gradient(1.5px 1.5px at 8% 34%, rgba(230, 240, 255, 0.6), transparent 100%),
+    radial-gradient(1.4px 1.4px at 52% 33%, rgba(230, 240, 255, 0.7), transparent 100%);
+  background-size: 60% 55%;
+  background-repeat: repeat;
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+.sky--snow::before {
+  background-image:
+    radial-gradient(2.4px 2.4px at 20% 10%, rgba(240, 248, 255, 0.85), transparent 100%),
+    radial-gradient(2px 2px at 55% 40%, rgba(240, 248, 255, 0.7), transparent 100%),
+    radial-gradient(2.6px 2.6px at 80% 70%, rgba(240, 248, 255, 0.8), transparent 100%),
+    radial-gradient(1.8px 1.8px at 35% 80%, rgba(240, 248, 255, 0.65), transparent 100%);
+  background-size: 140px 140px, 180px 180px, 160px 160px, 200px 200px;
+  animation: snow-fall 9s linear infinite;
+}
+
+.sky--snow::after {
+  background-image:
+    radial-gradient(1.8px 1.8px at 65% 25%, rgba(240, 248, 255, 0.6), transparent 100%),
+    radial-gradient(2.2px 2.2px at 15% 60%, rgba(240, 248, 255, 0.55), transparent 100%);
+  background-size: 220px 220px, 260px 260px;
+  animation: snow-fall 13s linear infinite;
+}
+
+@keyframes snow-fall {
+  from { background-position: 0 -220px, 0 -260px, 0 -200px, 0 -300px; }
+  to { background-position: 0 220px, 0 260px, 0 200px, 0 300px; }
+}
+
+.sky--fog::before {
+  background:
+    linear-gradient(180deg, transparent 10%, rgba(205, 215, 230, 0.14) 25%, transparent 42%),
+    linear-gradient(180deg, transparent 55%, rgba(205, 215, 230, 0.1) 72%, transparent 90%);
+  animation: fog-slide 26s ease-in-out infinite alternate;
+}
+
+@keyframes fog-slide {
+  from { transform: translateX(-4%); }
+  to { transform: translateX(4%); }
+}
+
+/* ---------- هشدارها ---------- */
+
+.alerts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.alert {
+  margin: 0;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid;
+  font-size: 0.87rem;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+}
+
+.alert--storm { border-color: #a78bfa; background: rgba(167, 139, 250, 0.13); color: #c4b5fd; }
+.alert--snow  { border-color: #bae6fd; background: rgba(186, 230, 253, 0.13); color: #bae6fd; }
+.alert--wind  { border-color: #fdba74; background: rgba(253, 186, 116, 0.13); color: #fdba74; }
+.alert--rain  { border-color: #7dd3fc; background: rgba(125, 211, 252, 0.13); color: #7dd3fc; }
+.alert--heat  { border-color: #fca5a5; background: rgba(252, 165, 165, 0.13); color: #fca5a5; }
+.alert--cold  { border-color: #93c5fd; background: rgba(147, 197, 253, 0.13); color: #93c5fd; }
+.alert--uv    { border-color: #d8b4fe; background: rgba(216, 180, 254, 0.13); color: #d8b4fe; }
+
+:root[data-theme="light"] .alert--storm { color: #6d28d9; }
+:root[data-theme="light"] .alert--snow  { color: #0369a1; }
+:root[data-theme="light"] .alert--wind  { color: #c2410c; }
+:root[data-theme="light"] .alert--rain  { color: #0284c7; }
+:root[data-theme="light"] .alert--heat  { color: #b91c1c; }
+:root[data-theme="light"] .alert--cold  { color: #1d4ed8; }
+:root[data-theme="light"] .alert--uv    { color: #7e22ce; }
+
+/* ---------- پابرگ ---------- */
+
+.site-footer {
+  padding-block: 22px 34px;
+  color: var(--muted);
+  font-size: 0.84rem;
+  text-align: center;
+}
+
+.site-footer p::before,
+.site-footer p::after {
+  content: "◆";
+  font-size: 0.5rem;
+  color: var(--accent);
+  margin-inline: 10px;
+  vertical-align: 2px;
+  opacity: 0.7;
+}
+
+.site-footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+.site-credit {
+  margin-block-start: 12px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+
+/*credit را از تزئین ◆ پابرگ مستثنا می‌کنیم. */
+.site-footer .site-credit::before,
+.site-footer .site-credit::after {
+  content: none;
+}
+
+/* ---------- چیدمان پاسخا ---------- */
+
+@media (min-width: 900px) {
+  .top-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-areas: "current aqi" "details details";
+    align-items: start;
+  }
+
+  .top-grid .current { grid-area: current; }
+  .top-grid .aqi { grid-area: aqi; }
+  .top-grid .details { grid-area: details; }
+}
+
+@media (max-width: 640px) {
+  .site-header,
+  .content,
+  .site-footer {
+    padding-inline: 14px;
+  }
+
+  .site-header {
+    padding-block-start: 22px;
+  }
+
+  .current,
+  .details,
+  .hourly,
+  .daily,
+  .sunarc,
+  .aqi,
+  .curve {
+    padding: 16px;
+  }
+
+  .controls {
+    gap: 8px;
+  }
+
+  .hourly__item {
+    flex-basis: 92px;
+  }
+
+  .range {
+    width: 84px;
+  }
+}
+
+@media (max-width: 480px) {
+  .search {
+    gap: 8px;
+  }
+
+  .search input[type="text"],
+  .search button {
+    flex: 1 1 100%;
+  }
+
+  .search #geo {
+    flex: 1 1 auto;
+  }
+
+  .current__main {
+    gap: 12px;
+  }
+
+  .current__icon {
+    font-size: 2.8rem;
+  }
+
+  .details__grid {
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

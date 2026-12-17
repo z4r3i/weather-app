@@ -1,0 +1,5 @@
+# Runtime weather cache — regenerated on the server, not part of the source.
+cache/cache-*.json
+
+# Composer dependencies (if ever installed).
+/vendor/

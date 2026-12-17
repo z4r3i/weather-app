@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f1722"/>
+      <stop offset="1" stop-color="#1d2c3d"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="200" cy="196" r="84" fill="url(#sun)"/>
+  <g stroke="#fbbf24" stroke-width="18" stroke-linecap="round">
+    <line x1="200" y1="60" x2="200" y2="26"/>
+    <line x1="200" y1="332" x2="200" y2="296"/>
+    <line x1="64" y1="196" x2="30" y2="196"/>
+    <line x1="336" y1="196" x2="302" y2="196"/>
+    <line x1="104" y1="100" x2="80" y2="76"/>
+    <line x1="296" y1="100" x2="320" y2="76"/>
+  </g>
+  <path fill="#e8eef5" d="M212 396c-44 0-80-32-80-72 0-36 26-66 62-71 12-34 44-57 82-57 48 0 87 37 89 83 26 8 45 31 45 58 0 34-30 59-66 59z" opacity="0.95"/>
+</svg>
