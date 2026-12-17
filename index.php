@@ -204,8 +204,8 @@ $clientI18n = [
         </span>
     </div>
 
-    <nav class="quick quick--scroll" aria-label="<?= T\esc(\Weather\t('world_cities')) ?>">
-        <?php foreach (\Weather\CITIES as $city): ?>
+    <nav class="quick quick--scroll" aria-label="<?= T\esc(\Weather\t('city_list')) ?>">
+        <?php foreach (\Weather\cities_for_lang($lang) as $city): ?>
             <a class="chip chip--sm" href="index.php?<?= T\esc(http_build_query(['q' => $city['name']['en'], 'units' => $units, 'days' => $days])) ?>">
                 <?= T\esc(\Weather\city_name($city)) ?>
             </a>

@@ -113,7 +113,13 @@ const CITIES = [
     'tokyo' => ['aliases' => ['توکیو', 'tokyo'], 'lat' => 35.6762, 'lon' => 139.6503, 'country_code' => 'JP', 'timezone' => 'Asia/Tokyo', 'name' => ['fa' => 'توکیو', 'en' => 'Tokyo', 'ru' => 'Токио'], 'country' => ['fa' => 'ژاپن', 'en' => 'Japan', 'ru' => 'Япония']],
     'dubai' => ['aliases' => ['دوبی', 'دبی', 'dubai'], 'lat' => 25.2048, 'lon' => 55.2708, 'country_code' => 'AE', 'timezone' => 'Asia/Dubai', 'name' => ['fa' => 'دوبی', 'en' => 'Dubai', 'ru' => 'Дубай'], 'country' => ['fa' => 'امارات', 'en' => 'United Arab Emirates', 'ru' => 'ОАЭ']],
     'istanbul' => ['aliases' => ['استانبول', 'istanbul'], 'lat' => 41.0082, 'lon' => 28.9784, 'country_code' => 'TR', 'timezone' => 'Europe/Istanbul', 'name' => ['fa' => 'استانبول', 'en' => 'Istanbul', 'ru' => 'Стамбул'], 'country' => ['fa' => 'ترکیه', 'en' => 'Turkey', 'ru' => 'Турция']],
-    'moscow' => ['aliases' => ['مسکو', 'moscow'], 'lat' => 55.7558, 'lon' => 37.6173, 'country_code' => 'RU', 'timezone' => 'Europe/Moscow', 'name' => ['fa' => 'مسکو', 'en' => 'Moscow', 'ru' => 'Москва'], 'country' => ['fa' => 'روسیه', 'en' => 'Russia', 'ru' => 'Россия']],
+    'moscow' => ['aliases' => ['مسکو', 'moscow', 'москва'], 'lat' => 55.7558, 'lon' => 37.6173, 'country_code' => 'RU', 'timezone' => 'Europe/Moscow', 'name' => ['fa' => 'مسکو', 'en' => 'Moscow', 'ru' => 'Москва'], 'country' => ['fa' => 'روسیه', 'en' => 'Russia', 'ru' => 'Россия']],
+    'stpetersburg' => ['aliases' => ['سن‌پترزبورگ', 'سانکت پترزبورگ', 'saint petersburg', 'stpetersburg', 'санкт-петербург'], 'lat' => 59.9386, 'lon' => 30.3141, 'country_code' => 'RU', 'timezone' => 'Europe/Moscow', 'name' => ['fa' => 'سن‌پترزبورگ', 'en' => 'Saint Petersburg', 'ru' => 'Санкт-Петербург'], 'country' => ['fa' => 'روسیه', 'en' => 'Russia', 'ru' => 'Россия']],
+    'novosibirsk' => ['aliases' => ['نوسیبیرسک', 'novosibirsk', 'новосибирск'], 'lat' => 55.0084, 'lon' => 82.9357, 'country_code' => 'RU', 'timezone' => 'Asia/Novosibirsk', 'name' => ['fa' => 'نوسیبیرسک', 'en' => 'Novosibirsk', 'ru' => 'Новосибирск'], 'country' => ['fa' => 'روسیه', 'en' => 'Russia', 'ru' => 'Россия']],
+    'yekaterinburg' => ['aliases' => ['یکاترینبورگ', 'yekaterinburg', 'екатеринбург'], 'lat' => 56.8389, 'lon' => 60.6057, 'country_code' => 'RU', 'timezone' => 'Asia/Yekaterinburg', 'name' => ['fa' => 'یکاترینبورگ', 'en' => 'Yekaterinburg', 'ru' => 'Екатеринбург'], 'country' => ['fa' => 'روسیه', 'en' => 'Russia', 'ru' => 'Россия']],
+    'kazan' => ['aliases' => ['قازان', 'kazan', 'казань'], 'lat' => 55.7963, 'lon' => 49.1088, 'country_code' => 'RU', 'timezone' => 'Europe/Moscow', 'name' => ['fa' => 'قازان', 'en' => 'Kazan', 'ru' => 'Казань'], 'country' => ['fa' => 'روسیه', 'en' => 'Russia', 'ru' => 'Россия']],
+    'sochi' => ['aliases' => ['سوچی', 'sochi', 'сочи'], 'lat' => 43.6028, 'lon' => 39.7342, 'country_code' => 'RU', 'timezone' => 'Europe/Moscow', 'name' => ['fa' => 'سوچی', 'en' => 'Sochi', 'ru' => 'Сочи'], 'country' => ['fa' => 'روسیه', 'en' => 'Russia', 'ru' => 'Россия']],
+    'vladivostok' => ['aliases' => ['وادی‌وستوک', 'vladivostok', 'владивосток'], 'lat' => 43.1155, 'lon' => 131.8855, 'country_code' => 'RU', 'timezone' => 'Asia/Vladivostok', 'name' => ['fa' => 'وادی‌وستوک', 'en' => 'Vladivostok', 'ru' => 'Владивосток'], 'country' => ['fa' => 'روسیه', 'en' => 'Russia', 'ru' => 'Россия']],
     'berlin' => ['aliases' => ['برلین', 'berlin'], 'lat' => 52.5200, 'lon' => 13.4050, 'country_code' => 'DE', 'timezone' => 'Europe/Berlin', 'name' => ['fa' => 'برلین', 'en' => 'Berlin', 'ru' => 'Берлин'], 'country' => ['fa' => 'آلمان', 'en' => 'Germany', 'ru' => 'Германия']],
     'rome' => ['aliases' => ['رم', 'rome'], 'lat' => 41.9028, 'lon' => 12.4964, 'country_code' => 'IT', 'timezone' => 'Europe/Rome', 'name' => ['fa' => 'رم', 'en' => 'Rome', 'ru' => 'Рим'], 'country' => ['fa' => 'ایتالیا', 'en' => 'Italy', 'ru' => 'Италия']],
     'madrid' => ['aliases' => ['مادرید', 'madrid'], 'lat' => 40.4168, 'lon' => -3.7038, 'country_code' => 'ES', 'timezone' => 'Europe/Madrid', 'name' => ['fa' => 'مادرید', 'en' => 'Madrid', 'ru' => 'Мадрид'], 'country' => ['fa' => 'اسپانیا', 'en' => 'Spain', 'ru' => 'Испания']],
@@ -126,8 +132,54 @@ const CITIES = [
     'bangkok' => ['aliases' => ['بانکوک', 'bangkok'], 'lat' => 13.7563, 'lon' => 100.5018, 'country_code' => 'TH', 'timezone' => 'Asia/Bangkok', 'name' => ['fa' => 'بانکوک', 'en' => 'Bangkok', 'ru' => 'Бангкок'], 'country' => ['fa' => 'تایلند', 'en' => 'Thailand', 'ru' => 'Таиланд']],
     'newdelhi' => ['aliases' => ['دهلی', 'new delhi', 'newdelhi', 'delhi'], 'lat' => 28.6139, 'lon' => 77.2090, 'country_code' => 'IN', 'timezone' => 'Asia/Kolkata', 'name' => ['fa' => 'دهلی', 'en' => 'New Delhi', 'ru' => 'Нью-Дели'], 'country' => ['fa' => 'هند', 'en' => 'India', 'ru' => 'Индия']],
     'sydney' => ['aliases' => ['سیدنی', 'sydney'], 'lat' => -33.8688, 'lon' => 151.2093, 'country_code' => 'AU', 'timezone' => 'Australia/Sydney', 'name' => ['fa' => 'سیدنی', 'en' => 'Sydney', 'ru' => 'Сидней'], 'country' => ['fa' => 'استرالیا', 'en' => 'Australia', 'ru' => 'Австралия']],
+    'toronto' => ['aliases' => ['تورنتو', 'toronto'], 'lat' => 43.6532, 'lon' => -79.3832, 'country_code' => 'CA', 'timezone' => 'America/Toronto', 'name' => ['fa' => 'تورنتو', 'en' => 'Toronto', 'ru' => 'Торонто'], 'country' => ['fa' => 'کانادا', 'en' => 'Canada', 'ru' => 'Канада']],
+    'dublin' => ['aliases' => ['دوبلین', 'dublin'], 'lat' => 53.3498, 'lon' => -6.2603, 'country_code' => 'IE', 'timezone' => 'Europe/Dublin', 'name' => ['fa' => 'دوبلین', 'en' => 'Dublin', 'ru' => 'Дублин'], 'country' => ['fa' => 'ایرلند', 'en' => 'Ireland', 'ru' => 'Ирландия']],
+    'chicago' => ['aliases' => ['شیکاگو', 'chicago'], 'lat' => 41.8781, 'lon' => -87.6298, 'country_code' => 'US', 'timezone' => 'America/Chicago', 'name' => ['fa' => 'شیکاگو', 'en' => 'Chicago', 'ru' => 'Чикаго'], 'country' => ['fa' => 'آمریکا', 'en' => 'United States', 'ru' => 'США']],
     'cairo' => ['aliases' => ['قاهره', 'cairo'], 'lat' => 30.0444, 'lon' => 31.2357, 'country_code' => 'EG', 'timezone' => 'Africa/Cairo', 'name' => ['fa' => 'قاهره', 'en' => 'Cairo', 'ru' => 'Каир'], 'country' => ['fa' => 'مصر', 'en' => 'Egypt', 'ru' => 'Египет']],
 ];
+
+/**
+ * گروهِ زبانی/ملیتی هر شهر: 'fa'=ایران، 'ru'=روسیه، 'en'=انگلیسی‌زبان‌ها، 'world'=سایر.
+ * فهرست شهرها بر اساس زبانِ فعلی مرتب می‌شود تا شهرهای هم‌زبان در صدر بیایند.
+ * @var array<string, string>
+ */
+const CITY_GROUPS = [
+    // ایران → fa
+    'tehran' => 'fa', 'mashhad' => 'fa', 'isfahan' => 'fa', 'shiraz' => 'fa', 'tabriz' => 'fa',
+    'ahvaz' => 'fa', 'kerman' => 'fa', 'rasht' => 'fa', 'yazd' => 'fa', 'qom' => 'fa',
+    'bandarabbas' => 'fa', 'zahedan' => 'fa', 'sanandaj' => 'fa', 'kermanshah' => 'fa',
+    'urmia' => 'fa', 'qeshm' => 'fa', 'abadan' => 'fa', 'neiriz' => 'fa', 'gorgan' => 'fa',
+    // روسیه → ru
+    'moscow' => 'ru', 'stpetersburg' => 'ru', 'novosibirsk' => 'ru', 'yekaterinburg' => 'ru',
+    'kazan' => 'ru', 'sochi' => 'ru', 'vladivostok' => 'ru',
+    // انگلیسی‌زبان‌ها → en
+    'london' => 'en', 'newyork' => 'en', 'sydney' => 'en', 'toronto' => 'en', 'dublin' => 'en', 'chicago' => 'en',
+    // سایر شهرهای مهم → world
+    'paris' => 'world', 'tokyo' => 'world', 'dubai' => 'world', 'istanbul' => 'world',
+    'berlin' => 'world', 'rome' => 'world', 'madrid' => 'world', 'amsterdam' => 'world',
+    'vienna' => 'world', 'beijing' => 'world', 'shanghai' => 'world', 'seoul' => 'world',
+    'singapore' => 'world', 'bangkok' => 'world', 'newdelhi' => 'world', 'cairo' => 'world',
+];
+
+/**
+ * فهرست شهرها با ترتیبِ زبان‌محور: شهرهای هم‌زبان/هم‌ملیت با زبانِ فعلی در صدر،
+ * سپس بقیه به همان ترتیبِ تعریف.
+ * @return array<string, array>
+ */
+function cities_for_lang(string $lang): array
+{
+    $primary = [];
+    $rest = [];
+    foreach (CITIES as $key => $city) {
+        if ((CITY_GROUPS[$key] ?? 'world') === $lang) {
+            $primary[$key] = $city;
+        } else {
+            $rest[$key] = $city;
+        }
+    }
+
+    return $primary + $rest;
+}
 
 /** رقم‌ها را به رقم‌های فارسی تبدیل می‌کند (فقط برای فارسی؛ بقیه لاتین می‌مانند). */
 function digits(string $text): string

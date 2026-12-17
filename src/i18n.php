@@ -79,6 +79,7 @@ const I18N = [
         'theme_toggle_title' => 'تغییر تم روشن/تاریک',
         'theme' => 'تم',
         'world_cities' => 'شهرهای مهم جهان',
+        'city_list' => 'شهرها',
         'language' => 'زبان',
 
         // متای پیش‌بینی و حالت خالی
@@ -223,6 +224,7 @@ const I18N = [
         'theme_toggle_title' => 'Toggle light/dark theme',
         'theme' => 'Theme',
         'world_cities' => 'Major world cities',
+        'city_list' => 'Cities',
         'language' => 'Language',
 
         'timezone_label' => 'Timezone',
@@ -354,6 +356,7 @@ const I18N = [
         'theme_toggle_title' => 'Переключить светлую/тёмную тему',
         'theme' => 'Тема',
         'world_cities' => 'Крупные города мира',
+        'city_list' => 'Города',
         'language' => 'Язык',
 
         'timezone_label' => 'Часовой пояс',
